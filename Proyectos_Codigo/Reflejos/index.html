@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflejos — Santiago Cárdenas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- HUD superior -->
+    <header class="hud">
+        <span class="autor">⟨ Santiago Cárdenas · JS Project ⟩</span>
+        <div class="stats">
+            <div class="stat-box">
+                <span class="stat-label">NIVEL</span>
+                <span class="stat-value neon-yellow" id="nivel">1</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">TIEMPO</span>
+                <span class="stat-value" id="Tiempo_de_reaccion">—</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">RÉCORD</span>
+                <span class="stat-value neon-green" id="mejor_tiempo">—</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">CLICKS</span>
+                <span class="stat-value neon-pink" id="contador">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pantalla de inicio / game over -->
+    <div class="center-title" id="pantalla-inicio">
+        <h1 class="titulo-glitch" data-text="REFLEJOS">REFLEJOS</h1>
+        <p class="subtitulo">Haz click en las figuras tan rápido como puedes</p>
+        <button class="btn-start" id="btn-inicio">INICIAR</button>
+    </div>
+
+    <!-- Área de juego -->
+    <div id="game-area"></div>
+
+    <!-- FX -->
+    <div id="click-fx"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

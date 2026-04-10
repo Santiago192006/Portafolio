@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIGH</title>
+    <link rel="icon" type="image/png" href="LogoConFondo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="high.css">
+</head>
+<body class="login-page">
+
+    <div class="login-bg"></div>
+
+    <div class="login-wrap">
+        <img src="Logo.png" alt="HIGH logo" class="login-logo">
+        <h1 class="login-brand">HIGH</h1>
+        <p class="login-tagline">// Interactive Drug Education Platform</p>
+
+        <div id="error-msg" class="error-msg" style="display:none"></div>
+
+        <!-- REGISTER -->
+        <form id="formRegister" class="auth-form" onsubmit="handleRegister(event)">
+            <p class="form-title">Create your account</p>
+            <input type="email" id="reg-email" placeholder="Your email" required>
+            <input type="password" id="reg-password" placeholder="Password" required>
+            <label class="check-label">
+                <input type="checkbox" id="reg-remember"> Stay signed in
+            </label>
+            <button type="submit" class="btn-auth btn-green">Register</button>
+            <p class="toggle-link">
+                Already have an account? 
+                <a href="#" onclick="toggleForms(); return false;">Log in</a>
+            </p>
+        </form>
+
+        <!-- LOGIN -->
+        <form id="formLogin" class="auth-form" style="display:none" onsubmit="handleLogin(event)">
+            <p class="form-title">Welcome back</p>
+            <input type="email" id="log-email" placeholder="Your email" required>
+            <input type="password" id="log-password" placeholder="Password" required>
+            <label class="check-label">
+                <input type="checkbox" id="log-remember"> Stay signed in
+            </label>
+            <button type="submit" class="btn-auth btn-blue">Log in</button>
+            <p class="toggle-link">
+                Don't have an account? 
+                <a href="#" onclick="toggleForms(); return false;">Sign up</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        // Si ya hay sesión activa, ir directo
+        if (localStorage.getItem('high_session') || sessionStorage.getItem('high_session')) {
+            window.location.href = 'home.html';
+        }
+
+        function showError(msg) {
+            var el = document.getElementById('error-msg');
+            el.textContent = msg;
+            el.style.display = 'block';
+            setTimeout(function() { el.style.display = 'none'; }, 3000);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            var email    = document.getElementById('reg-email').value.trim();
+            var password = document.getElementById('reg-password').value.trim();
+            var remember = document.getElementById('reg-remember').checked;
+
+            if (!email || !password) { showError('Fill in all fields.'); return; }
+            if (password.length < 4) { showError('Password too short (min 4 chars).'); return; }
+
+            // Guardar usuario simulado
+            var users = JSON.parse(localStorage.getItem('high_users') || '{}');
+            if (users[email]) { showError('Email already registered.'); return; }
+            users[email] = btoa(password); // encode simple
+            localStorage.setItem('high_users', JSON.stringify(users));
+
+            // Iniciar sesión
+            startSession(email, remember);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            var email    = document.getElementById('log-email').value.trim();
+            var password = document.getElementById('log-password').value.trim();
+            var remember = document.getElementById('log-remember').checked;
+
+            var users = JSON.parse(localStorage.getItem('high_users') || '{}');
+            if (!users[email] || users[email] !== btoa(password)) {
+                showError('Wrong email or password.'); return;
+            }
+            startSession(email, remember);
+        }
+
+        function startSession(email, remember) {
+            var data = JSON.stringify({ email: email, time: Date.now() });
+            if (remember) { localStorage.setItem('high_session', data); }
+            else { sessionStorage.setItem('high_session', data); }
+            window.location.href = 'home.html';
+        }
+
+        function toggleForms() {
+            var r = document.getElementById('formRegister');
+            var l = document.getElementById('formLogin');
+            r.style.display = r.style.display === 'none' ? 'block' : 'none';
+            l.style.display = l.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
