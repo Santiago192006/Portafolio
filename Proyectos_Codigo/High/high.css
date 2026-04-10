@@ -1,0 +1,486 @@
+/* ============================================
+   HIGH — CSS
+   ============================================ */
+
+:root {
+    --black:      #000;
+    --dark:       #0a0a0a;
+    --card-bg:    rgba(0, 0, 0, 0.6);
+    --gray:       rgba(122, 116, 116, 0.85);
+    --vino:       #6a0d0d;
+    --purple:     #7a2ff7;
+    --purple-h:   #9b47ff;
+    --green:      #1a7a3f;
+    --green-h:    #22a354;
+    --blue:       #1a4fa8;
+    --blue-h:     #2563e8;
+    --neon:       #00f5ff;
+    --white:      #f0f0f0;
+    --font-d:     'Bebas Neue', sans-serif;
+    --font-b:     'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-b);
+    font-weight: 300;
+    color: var(--white);
+    min-height: 100vh;
+    background: #000 url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* ---- LOGIN PAGE ---- */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.login-wrap {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 400px;
+    text-align: center;
+    padding: 48px 40px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+}
+
+.login-logo {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    box-shadow: 0 0 30px rgba(0,245,255,0.2);
+}
+
+.login-brand {
+    font-family: var(--font-d);
+    font-size: 52px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-shadow: 0 0 20px rgba(0,245,255,0.3);
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.login-tagline {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--neon);
+    margin-bottom: 32px;
+    opacity: 0.8;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.form-title {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 4px;
+}
+
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    color: var(--white);
+    font-family: var(--font-b);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+}
+.auth-form input:focus { border-color: var(--neon); }
+.auth-form input::placeholder { color: rgba(255,255,255,0.3); }
+
+.check-label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+.check-label input { accent-color: var(--neon); }
+
+.btn-auth {
+    width: 100%;
+    padding: 13px;
+    border: none; border-radius: 6px;
+    font-family: var(--font-b);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all .2s;
+}
+.btn-green { background: var(--green); color: white; }
+.btn-green:hover { background: var(--green-h); }
+.btn-blue  { background: var(--blue);  color: white; }
+.btn-blue:hover  { background: var(--blue-h); }
+
+.toggle-link {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    margin-top: 4px;
+}
+.toggle-link a { color: var(--neon); text-decoration: none; }
+.toggle-link a:hover { text-decoration: underline; }
+
+.error-msg {
+    background: rgba(200,0,0,0.25);
+    border: 1px solid rgba(200,0,0,0.5);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #ff8080;
+    margin-bottom: 12px;
+}
+
+/* ---- INNER PAGES ---- */
+.inner-page { padding-top: 60px; }
+
+.topnav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px;
+    background: rgba(0,0,0,0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+}
+
+.nav-brand {
+    font-family: var(--font-d);
+    font-size: 26px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    text-shadow: 0 0 12px rgba(0,245,255,0.3);
+    transition: color .2s;
+}
+.nav-brand:hover { color: var(--neon); }
+
+.btn-logout {
+    font-family: var(--font-b);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 7px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all .2s;
+}
+.btn-logout:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+    box-shadow: 0 0 12px rgba(0,245,255,0.2);
+}
+
+/* ---- HOME ---- */
+.home-main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.dark-card {
+    background: rgba(0,0,0,0.6);
+    border-radius: 20px;
+    padding: 40px 28px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(8px);
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+.intro-card { max-width: 520px; }
+
+.intro-img {
+    width: 100%; max-width: 320px;
+    border-radius: 14px; object-fit: cover;
+    margin: 0 auto 24px;
+    display: block;
+}
+
+.vino-box {
+    background: var(--vino);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 20px;
+}
+.vino-box h2 {
+    font-family: var(--font-d);
+    font-size: 22px; letter-spacing: 0.08em;
+    margin-bottom: 10px;
+}
+.vino-box p { font-size: 14px; line-height: 1.7; color: #f0c0c0; }
+
+/* Drug grid */
+.drugs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 520px;
+}
+
+.drug-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 32px 20px;
+    text-align: center;
+    transition: transform .25s ease, border-color .25s;
+}
+.drug-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); }
+
+.drug-card-inner { position: relative; z-index: 2; }
+.drug-card-inner img {
+    width: 90px; height: 90px;
+    border-radius: 50%; object-fit: cover;
+    margin-bottom: 14px;
+    transition: transform .3s;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.drug-card:hover .drug-card-inner img { transform: scale(1.08); }
+
+.drug-name {
+    display: block;
+    font-family: var(--font-d);
+    font-size: 26px; letter-spacing: 0.1em;
+    color: var(--white);
+}
+.drug-sub {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.drug-card-glow {
+    position: absolute; inset: 0; z-index: 1;
+    opacity: 0; transition: opacity .3s;
+    border-radius: 16px;
+}
+.drug-card:hover .drug-card-glow { opacity: 1; }
+.weed-glow    { background: radial-gradient(circle at 50% 70%, rgba(34,163,84,0.18), transparent 70%); }
+.lsd-glow     { background: radial-gradient(circle at 50% 70%, rgba(122,47,247,0.2), transparent 70%); }
+.alcohol-glow { background: radial-gradient(circle at 50% 70%, rgba(180,120,40,0.18), transparent 70%); }
+.shrooms-glow { background: radial-gradient(circle at 50% 70%, rgba(180,80,40,0.18), transparent 70%); }
+
+/* ---- SUBSTANCE PAGES ---- */
+.substance-main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+.substance-card { text-align: center; }
+
+.substance-icon {
+    width: 90px; height: 90px;
+    border-radius: 50%; object-fit: cover;
+    margin-bottom: 16px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.substance-title {
+    font-family: var(--font-d);
+    font-size: 56px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.substance-hero {
+    width: 100%; max-width: 440px;
+    border-radius: 12px; object-fit: cover;
+    margin: 0 auto 24px;
+    display: block;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.substance-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+    text-align: justify;
+    max-width: 480px;
+    margin: 0 auto 32px;
+}
+
+/* ---- SHEET ---- */
+.sheet-card { text-align: center; max-width: 580px; margin: 0 auto; }
+
+.gray-box {
+    background: rgba(122,116,116,0.7);
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin: 20px auto;
+    max-width: 400px;
+}
+.gray-box h2 {
+    font-family: var(--font-d);
+    font-size: 24px; letter-spacing: 0.1em;
+}
+
+.sheet-content {
+    text-align: left;
+    margin: 8px auto;
+    max-width: 100%;
+}
+
+.sheet-section {
+    border-left: 2px solid rgba(255,255,255,0.1);
+    padding-left: 20px;
+    margin-bottom: 28px;
+    transition: border-color .2s;
+}
+.sheet-section:hover { border-left-color: var(--neon); }
+
+.sheet-section h3 {
+    font-family: var(--font-d);
+    font-size: 18px; letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+.sheet-section p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.7);
+    text-align: justify;
+}
+
+.legal-list {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+.legal-list li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 8px;
+}
+
+.ref {
+    color: var(--neon);
+    text-decoration: none;
+    font-size: 12px;
+    opacity: 0.7;
+    transition: opacity .2s;
+    vertical-align: super;
+}
+.ref:hover { opacity: 1; }
+
+/* ---- VIDEO ---- */
+.warning-box {
+    max-width: 500px;
+    margin: 0 auto 24px;
+    text-align: left;
+}
+.warning-box h3 {
+    font-family: var(--font-d);
+    font-size: 18px; letter-spacing: 0.06em;
+    margin-bottom: 8px;
+}
+.warning-box p { font-size: 13px; line-height: 1.7; color: #f0c0c0; }
+
+.video-player {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+/* ---- BUTTONS ---- */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.btn-substance {
+    display: inline-block;
+    font-family: var(--font-b);
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 32px;
+    border-radius: 25px;
+    min-width: 200px;
+    text-align: center;
+    transition: all .2s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.btn-dark-red {
+    background: #800020; color: white;
+}
+.btn-dark-red:hover {
+    background: #a83244;
+    transform: scale(1.04);
+    box-shadow: 0 4px 15px rgba(128,0,32,0.5);
+}
+
+.btn-purple {
+    background: var(--purple); color: white;
+}
+.btn-purple:hover {
+    background: var(--purple-h);
+    transform: scale(1.04);
+    box-shadow: 0 4px 15px rgba(122,47,247,0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.btn-outline:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: white;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 500px) {
+    .drugs-grid { grid-template-columns: 1fr; }
+    .substance-title { font-size: 44px; }
+    .login-wrap { padding: 36px 24px; }
+    .dark-card { padding: 28px 18px; }
+}

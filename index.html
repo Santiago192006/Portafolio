@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santiago Cárdenas — Ingeniero Multimedia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- CURSOR PERSONALIZADO -->
+    <div id="cursor"></div>
+    <div id="cursor-trail"></div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <span class="nav-logo">SC</span>
+        <ul class="nav-links">
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-content">
+            <p class="hero-tag">// Ingeniero Multimedia · Bogotá, CO</p>
+            <h1 class="hero-title">
+                <span class="line">SANTIAGO</span>
+                <span class="line accent-line">CÁRDENAS</span>
+            </h1>
+            <p class="hero-desc">
+                Desarrollo aplicaciones gráficas, experiencias interactivas<br>
+                y contenido 3D. De la idea al píxel.
+            </p>
+            <div class="hero-cta">
+                <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+                <a href="#contacto" class="btn-ghost">Contacto</a>
+            </div>
+        </div>
+        <div class="hero-deco">
+            <div class="deco-ring"></div>
+            <div class="deco-ring r2"></div>
+            <div class="deco-dot-grid"></div>
+        </div>
+        <div class="scroll-hint">
+            <span>scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi">
+        <div class="section-inner">
+            <div class="section-label">01 — Sobre mí</div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Hago que las<br><em>ideas se muevan.</em></h2>
+                    <p>
+                        Estudiante de Ingeniería en Multimedia en la Universidad Militar Nueva Granada,
+                        actualmente en 7° semestre. Me especializo en gráficos 3D, desarrollo web interactivo
+                        y animación digital.
+                    </p>
+                    <p>
+                        Trabajo con C++, OpenGL, Unity, JavaScript y Adobe Suite.
+                        Busco prácticas o proyectos donde pueda aportar desde el día uno.
+                    </p>
+                </div>
+                <div class="about-skills">
+                    <div class="skill-group">
+                        <span class="skill-cat">Código</span>
+                        <div class="skill-tags">
+                            <span>C++</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>OpenGL</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">3D & Motores</span>
+                        <div class="skill-tags">
+                            <span>Maya</span><span>Blender</span><span>Unity</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">Creative</span>
+                        <div class="skill-tags">
+                            <span>After Effects</span><span>Premiere</span><span>Illustrator</span><span>Photoshop</span><span>Animate</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">Idiomas</span>
+                        <div class="skill-tags">
+                            <span>Español nativo</span><span>Inglés B1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+        <div class="section-inner">
+            <div class="section-label">02 — Proyectos</div>
+            <h2 class="section-title">Trabajo seleccionado</h2>
+
+            <!-- Proyecto 1: Multiplano -->
+            <article class="project-card card-video" data-index="01">
+                <div class="card-media">
+                    <video autoplay muted loop playsinline>
+                        <source src="videos/Animacion.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-info">
+                    <span class="card-num">01</span>
+                    <div class="card-body">
+                        <span class="card-tag">Animación · Adobe Suite</span>
+                        <h3>Multiplano Animado</h3>
+                        <p>Animación con técnica de multiplano: capas separadas de fondo, medio y frente
+                        para generar profundidad real. Estética psicodélica y fantástica.</p>
+                        <ul class="card-meta">
+                            <li><span>Técnica</span>Multiplano</li>
+                            <li><span>Software</span>Animate · Illustrator · Photoshop · Premiere · After Effects</li>
+                            <li><span>Rol</span>Animación, ilustración y composición</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Proyecto 2: Rotoscopía -->
+            <article class="project-card card-img card-reverse" data-index="02">
+                <div class="card-media">
+                    <img src="gifs/Rotoscopia.gif" alt="Rotoscopía — danza urbana animada">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-info">
+                    <span class="card-num">02</span>
+                    <div class="card-body">
+                        <span class="card-tag">Animación · Rotoscopía</span>
+                        <h3>Rotoscopía — Danza Urbana</h3>
+                        <p>Animación fotograma a fotograma trazando una coreografía real.
+                        El objetivo: capturar la fluidez y expresividad del movimiento humano.</p>
+                        <ul class="card-meta">
+                            <li><span>Técnica</span>Rotoscopía</li>
+                            <li><span>Formato</span>GIF animado</li>
+                            <li><span>Rol</span>Animación y dibujo cuadro a cuadro</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Proyecto 3: Modelado 3D -->
+            <article class="project-card card-gallery" data-index="03">
+                <div class="card-media gallery-media">
+                    <img src="imagenes/Santiago-Cardenas-Render.jpg" alt="Volkswagen Beetle 3D" id="imagenGrande" class="gallery-main">
+                    <div class="card-overlay"></div>
+                    <div class="gallery-thumbs">
+                        <img src="imagenes/Santiago-Cardenas-Frontal-Render.jpg" alt="Vista frontal" onclick="cambiarImagen(this.src)" class="thumb active">
+                        <img src="imagenes/Santiago-Cardenas-Lateral-Render.jpg" alt="Vista lateral" onclick="cambiarImagen(this.src)" class="thumb">
+                        <img src="imagenes/Santiago-Cardenas-Trasera-Render.jpg" alt="Vista trasera" onclick="cambiarImagen(this.src)" class="thumb">
+                    </div>
+                </div>
+                <div class="card-info">
+                    <span class="card-num">03</span>
+                    <div class="card-body">
+                        <span class="card-tag">Modelado 3D · Maya</span>
+                        <h3>Volkswagen Beetle</h3>
+                        <p>Modelado poligonal completo de un vehículo clásico.
+                        Incluye materiales PBR, iluminación de estudio y renderizado final.</p>
+                        <ul class="card-meta">
+                            <li><span>Software</span>Autodesk Maya</li>
+                            <li><span>Proceso</span>Modelado · Materiales · Iluminación · Render</li>
+                            <li><span>Rol</span>Modelado 3D completo</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Proyecto 4: Juego Reflejos -->
+            <article class="project-card card-web card-reverse" data-index="04">
+                <div class="card-media card-media-web">
+                    <div class="web-preview">
+                        <div class="web-browser-bar">
+                            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                            <span class="web-url">santiago192006.github.io/reflejos-js</span>
+                        </div>
+                        <div class="web-screen">
+                            <div class="ws-title">REFLEJOS</div>
+                            <div class="ws-shapes">
+                                <div class="ws-shape s1"></div>
+                                <div class="ws-shape s2"></div>
+                                <div class="ws-shape s3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-info">
+                    <span class="card-num">04</span>
+                    <div class="card-body">
+                        <span class="card-tag">JavaScript · Juego Web</span>
+                        <h3>Comprueba tus Reflejos</h3>
+                        <p>Mini juego que mide el tiempo de reacción del usuario. Sistema de niveles progresivos,
+                        múltiples figuras simultáneas y estética cyberpunk.</p>
+                        <ul class="card-meta">
+                            <li><span>Tech</span>HTML5 · CSS3 · JavaScript vanilla</li>
+                            <li><span>Conceptos</span>DOM · Eventos · Temporizadores · Canvas</li>
+                            <li><span>Tipo</span>Mini juego web</li>
+                        </ul>
+                        <a href="https://santiago192006.github.io/reflejos-js/" target="_blank" class="card-link">
+                            Probar en vivo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="section-inner contact-inner">
+            <div class="section-label">03 — Contacto</div>
+            <h2 class="contact-title">Hablemos.</h2>
+            <p class="contact-sub">Disponible para prácticas, proyectos freelance y colaboraciones.</p>
+            <div class="contact-grid">
+                <a href="mailto:santiago.cardenas.m19@gmail.com" class="contact-item">
+                    <span class="contact-icon">✉</span>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">santiago.cardenas.m19@gmail.com</span>
+                </a>
+                <a href="tel:+573143691662" class="contact-item">
+                    <span class="contact-icon">☎</span>
+                    <span class="contact-label">Teléfono</span>
+                    <span class="contact-value">+57 314 369 1662</span>
+                </a>
+                <a href="https://github.com/Santiago192006" target="_blank" class="contact-item neon-border">
+                    <span class="contact-icon">⌥</span>
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">Santiago192006</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span>© 2026 Santiago Cárdenas</span>
+        <span class="footer-tag">Ingeniería Multimedia · UMNG</span>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
