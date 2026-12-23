@@ -128,11 +128,11 @@ body:has(a:hover) #cursor-trail { width: 48px; height: 48px; }
     content: 'CÁRDENAS';
     position: absolute; top: 0; left: 0;
     color: var(--neon); -webkit-text-stroke: 0;
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-40% 110% -40% -20%);
     transition: clip-path 1.2s cubic-bezier(0.77,0,0.175,1);
     text-shadow: 0 0 40px rgba(0,245,255,0.3);
 }
-#hero.visible .hero-title .accent-line::after { clip-path: inset(0 0% 0 0); }
+#hero.visible .hero-title .accent-line::after { clip-path: inset(-40% -20% -40% -20%); }
 
 .hero-desc {
     font-size: clamp(15px, 2vw, 18px);
@@ -502,72 +502,15 @@ footer span { font-size: 12px; color: var(--gray-400); letter-spacing: 0.08em; }
     transition: color .2s, transform .2s;
 }
 
-/* VisiónClara mockup */
-.vc-screen {
-    background: #0d0d0d;
-    gap: 16px;
-    padding: 24px;
-}
-.vc-logo {
-    display: flex; align-items: center; gap: 8px;
-}
-.vc-icon {
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    border: 2px solid #f5c800;
-    position: relative;
-}
-.vc-icon::after {
-    content: '';
-    position: absolute; top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #f5c800;
-    box-shadow: 0 0 8px #f5c800;
-}
-.vc-brand {
-    font-family: var(--font-display);
-    font-size: 16px; letter-spacing: 0.06em;
-    color: var(--white);
-}
-.vc-compare {
-    display: flex;
-    width: 100%; height: 90px;
-    border-radius: 6px;
-    overflow: hidden;
-    position: relative;
-    border: 1px solid rgba(255,255,255,0.1);
-}
-.vc-half {
-    flex: 1;
-    display: flex; align-items: flex-start;
-    justify-content: flex-start;
-    padding: 6px 8px;
-}
-.vc-left  { background: #2a2a2a; }
-.vc-right { background: #1a2a1a; filter: hue-rotate(40deg) saturate(0.6); }
-.vc-divider {
-    width: 2px; background: #f5c800;
-    box-shadow: 0 0 8px #f5c800;
-    position: relative; z-index: 2;
-    flex-shrink: 0;
-}
-.vc-badge {
-    font-size: 8px; letter-spacing: 0.15em;
-    font-weight: 600; color: rgba(255,255,255,0.7);
-    background: rgba(0,0,0,0.5);
-    padding: 2px 6px; border-radius: 2px;
-}
-.vc-badge-yellow { color: #f5c800; }
-.vc-label {
-    font-size: 9px; letter-spacing: 0.15em;
-    text-transform: uppercase; color: rgba(255,255,255,0.3);
-}
-
 /* ---- REVEAL ---- */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+
+.project-card .card-media video[controls],
+.project-card:hover .card-media video[controls] {
+    object-fit: contain;
+    transform: none;
+}
 
 /* ---- RESPONSIVE ---- */
 @media (max-width: 900px) {
@@ -592,3 +535,4 @@ footer span { font-size: 12px; color: var(--gray-400); letter-spacing: 0.08em; }
     .card-info { padding: 32px 20px; }
     .card-num { display: none; }
 }
+
